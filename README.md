@@ -1,4 +1,4 @@
-# breadco
+# BreadCo website
 
 One page, `index.html`. It reads the weekly list from a Google Sheet and sends buyers to WhatsApp.
 

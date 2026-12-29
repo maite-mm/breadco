@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bread and butter</title>
-<meta name="claude:search" content="A one-page weekly menu for a home baker of sourdough breads and compound butters. Buyers choose quantities, then a button opens WhatsApp with the order already written. Forest green on warm cream, with block-print drawings of loaves and butter. Also a bakery menu or order page.">
-<meta name="description" content="Homemade sourdough breads and compound butters. See what is available this week and order on WhatsApp.">
+<title>BreadCo</title>
+<meta name="claude:search" content="A one-page weekly menu for a home baker of sourdough breads and compound butters. Buyers choose quantities, then a button opens WhatsApp with the order already written. Forest green on warm cream, with block-print drawings of loaves, butter and a jar of starter, and a short note about the baker. Also a bakery menu or order page.">
+<meta name="description" content="BreadCo makes homemade sourdough breads and compound butters. See what is available this week and order on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap">
 <style>
@@ -52,6 +52,10 @@ button:hover{background:var(--butter)}
 #bar.on{position:sticky;bottom:0;border-top:1px solid var(--line)}
 #order{display:block;max-width:440px;margin:auto;padding:15px 24px;background:none;color:var(--ink);border:1px solid var(--ink)}
 .on #order{background:var(--ink);color:var(--paper)}
+article{background:var(--butter);padding-block:64px}
+article .wrap{display:grid;gap:36px;align-items:center}
+article svg{max-width:240px;margin:auto}
+article p{text-wrap:pretty;font-size:19px;max-width:44ch;margin:18px 0 0}
 footer{background:var(--ink);color:#f8f0df;padding-block:72px;scroll-margin-top:0}
 footer dl{display:grid;gap:28px;margin:36px 0 0}
 dt{font:400 27px/1.2 Newsreader,Georgia,serif}dd{margin:8px 0 0;color:#d5dccf;max-width:34ch}
@@ -65,6 +69,7 @@ header>div{padding:56px 32px 56px max(24px,calc(50vw - 540px))}
 header svg{height:100%;min-height:600px}
 main{padding-block:104px 72px}
 #list.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
+article{padding-block:88px}article .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px}article svg{max-width:330px}
 footer{padding-block:96px}
 footer dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -72,7 +77,7 @@ footer dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
 </head>
 <body>
 <div id="draft" hidden></div>
-<nav><div><a href="#menu">This week</a><a href="#how">How to order</a></div><p id="name"></p><a class="btn" href="#menu">Order</a></nav>
+<nav><div><a href="#menu">This week</a><a href="#about">About</a><a href="#how">How to order</a></div><p id="name"></p><a class="btn" href="#menu">Order</a></nav>
 <header><div><h1>Sourdough breads and compound butters</h1>
 <p>Homemade, with a new list each week. Order on WhatsApp and arrange your pickup there.</p>
 <a class="btn" href="#menu">See this week's list</a></div>
@@ -83,6 +88,10 @@ footer dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
 <div id="list"></div>
 <div id="bar"><a class="btn" id="order" target="_blank" rel="noopener">Ask a question on WhatsApp</a></div>
 </main>
+<article id="about"><div class="wrap"><svg viewBox="0 0 400 460" role="img" aria-label="Drawing of a jar of sourdough starter labelled Cleo"><path d="M104 74H296V96Q334 108 334 150V396Q334 432 298 432H102Q66 432 66 396V150Q66 108 104 96Z" fill="#f8f0df" stroke="#23402f" stroke-width="4"/><path d="M78 184Q110 168 142 182T206 180 270 182 322 180V394Q322 420 296 420H104Q78 420 78 394Z" fill="#23402f"/><g fill="none" stroke="#f8f0df" stroke-width="2"><circle cx="296" cy="353" r="10.4"/><circle cx="98" cy="295" r="10.5"/><circle cx="232" cy="387" r="3.9"/><circle cx="216" cy="199" r="4.7"/><circle cx="152" cy="390" r="9.1"/><circle cx="126" cy="365" r="4.1"/><circle cx="225" cy="223" r="3.0"/><circle cx="304" cy="381" r="5.3"/><circle cx="300" cy="310" r="8.4"/><circle cx="170" cy="231" r="4.2"/><circle cx="106" cy="260" r="7.8"/><circle cx="93" cy="340" r="5.7"/><circle cx="159" cy="370" r="6.8"/><circle cx="104" cy="403" r="3.2"/><circle cx="254" cy="375" r="3.1"/><circle cx="94" cy="206" r="4.4"/><circle cx="298" cy="238" r="9.0"/><circle cx="293" cy="396" r="5.8"/><circle cx="278" cy="204" r="10.6"/><circle cx="130" cy="213" r="4.2"/><circle cx="241" cy="407" r="4.3"/><circle cx="104" cy="390" r="3.3"/><circle cx="199" cy="374" r="4.0"/><circle cx="190" cy="408" r="9.8"/><circle cx="250" cy="232" r="9.2"/><circle cx="227" cy="360" r="8.1"/><circle cx="248" cy="202" r="4.3"/><circle cx="100" cy="326" r="3.8"/><circle cx="150" cy="229" r="10.9"/><circle cx="289" cy="278" r="6.1"/><circle cx="276" cy="238" r="5.4"/><circle cx="261" cy="389" r="4.1"/><circle cx="269" cy="364" r="8.3"/><circle cx="174" cy="211" r="3.5"/></g><rect x="90" y="34" width="220" height="42" rx="5" fill="#23402f"/><path d="M98 48H302M98 60H302" stroke="#f8f0df" stroke-width="1.5" opacity=".6"/><rect x="122" y="250" width="156" height="90" fill="#f8f0df"/><rect x="129" y="257" width="142" height="76" fill="none" stroke="#23402f" stroke-width="1.5"/><text x="200" y="311" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="46" fill="#23402f">Cleo</text></svg><div><h2>Meet Sofia and Cleo</h2>
+<p>Sofia Mera learned to make bread by baking it for her family of six.</p>
+<p>Cleopatra, Cleo for short, is her sourdough starter. Together they make the bread at BreadCo.</p>
+<p>Sofia is always coming up with fun new inventions, so there is often something new to try.</p></div></div></article>
 <footer id="how"><div class="wrap"><h2>How to order</h2><dl>
 <div><dt>Choose</dt><dd>Add what you would like from this week's list.</dd></div>
 <div><dt>Send</dt><dd>WhatsApp opens with your order written out. Nothing is ordered until you send it.</dd></div>
@@ -93,7 +102,7 @@ footer dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
 <script>
 {
 // ---------- Settings: the only part to change ----------
-const NAME  = 'Bread and butter'; // business name
+const NAME  = 'BreadCo'; // business name
 const PHONE = '';                 // WhatsApp number with country code, digits only
 const SHEET = '1Zldct1qh3bLlX8tSACFCzRPFLp1UEqFDNrugyDjb0FI'; // the long id in the Google Sheet's link
 // -------------------------------------------------------
