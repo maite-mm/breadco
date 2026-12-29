@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bread and butter</title>
+<meta name="claude:search" content="A one-page weekly menu for a home bread and butter seller. Buyers pick how many of each item they want, then a button opens WhatsApp with the order already written. Butter yellow with a drawn loaf and butter dish. Also an order page, bakery menu or shop window.">
+<meta name="description" content="Homemade bread and butter. See what is available this week and order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{--butter:#ffd95a;--ink:#3a1f12;--blue:#1d49a8;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--white);color:var(--ink);color-scheme:light;font:17px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
+header{background:var(--butter);overflow:hidden}
+header>div,main,footer{max-width:760px;margin:auto;padding-inline:20px}
+h1{font-size:clamp(40px,10vw,52px);line-height:1.05;font-weight:600;margin:0;padding-top:32px}
+header p{margin:10px 0 0;font-size:19px;max-width:30ch}
+header svg{overflow:visible;display:block;width:100%;height:auto;margin-top:8px}
+h2{font-size:28px;line-height:1.1;font-weight:600;margin:32px 0 8px}
+#draft{background:var(--ink);color:#fff;font-size:15px;padding:8px 20px;text-align:center}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:2px solid var(--butter)}
+li b{display:block;font-size:20px;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+li span{display:block}
+.price{font-weight:600}
+.out b{text-decoration:line-through}
+.sold{flex:none;font-weight:500}
+.qty{display:flex;align-items:center;flex:none}
+.qty output{width:36px;text-align:center;font-size:20px;font-weight:600}
+button{width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);font:600 24px/1 Fredoka,sans-serif;cursor:pointer;padding:0;touch-action:manipulation}
+button.add{background:var(--blue);color:#fff}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#bar{position:sticky;bottom:0;background:#fff;padding:14px 0 max(14px,env(safe-area-inset-bottom))}
+#order{display:block;background:var(--blue);color:#fff;text-align:center;text-decoration:none;font-size:20px;font-weight:600;padding:14px 20px;border-radius:32px}
+footer{padding-block:12px 40px}
+footer p{margin:0 0 8px;max-width:60ch}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="draft" hidden></div>
+<header><div>
+<h1 id="name"></h1>
+<p>Homemade, in small batches. Choose what you'd like and order on WhatsApp.</p>
+<svg viewBox="0 0 720 270" role="img" aria-label="A loaf of bread beside a dish of butter">
+<defs><clipPath id="c"><path d="M40 222C14 150 60 66 220 62s226 74 200 160q-4 14-24 14H64q-20 0-24-14z"/></clipPath></defs>
+<path d="M-3000 236H3720v60H-3000z" fill="#1d49a8"/>
+<ellipse cx="240" cy="240" rx="215" ry="12" fill="#143579"/><ellipse cx="575" cy="242" rx="135" ry="10" fill="#143579"/>
+<g clip-path="url(#c)"><path d="M0 40h460v210H0z" fill="#c9732b"/><path d="M0 190q230 60 460-20v90H0z" fill="#9c4f1b"/><path d="M50 150Q90 78 220 74q90 0 140 30-110-14-190 6T50 150z" fill="#e59a4c"/>
+<g fill="#f8dfb0"><path d="M112 178q-6-62 42-96 14 50-42 96z"/><path d="M208 182q-10-66 36-108 20 56-36 108z"/><path d="M306 184q-10-60 30-92 24 48-30 92z"/></g></g>
+<path d="M484 152l24-22h140l-24 22z" fill="#fff6c9"/><path d="M484 152h140v62H484z" fill="#ffec94"/><path d="M624 152l24-22v62l-24 22z" fill="#f2c02e"/>
+<path d="M462 212l22-20v22h-22z" fill="#ffec94"/><path d="M446 212h258q-6 26-34 26H480q-28 0-34-26z" fill="#fff"/><path d="M456 226h238q-10 12-24 12H480q-14 0-24-12z" fill="#cfdaf3"/>
+</svg></div></header>
+<main>
+<h2>Available this week</h2>
+<p id="msg" role="status">Loading this week's list…</p>
+<ul id="list"></ul>
+<div id="bar"><a id="order" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+</main>
+<footer><p>WhatsApp opens with your message already written. Nothing is ordered until you send it and we confirm. We'll agree on pickup and payment there.</p></footer>
+<script>
+{
+// ---------- Settings: the only part to change ----------
+const NAME  = 'Bread and butter'; // business name
+const PHONE = '';                 // WhatsApp number with country code, digits only
+const SHEET = '';                 // the long id in the Google Sheet's link
+// -------------------------------------------------------
+const SAMPLE = [
+  {item:'Sourdough loaf', available:'Yes', price:'$8', note:'Sample item'},
+  {item:'Honey oat loaf', available:'Yes', price:'$7', note:'Sample item'},
+  {item:'Salted butter', available:'Yes', price:'$6', note:'Sample item'},
+  {item:'Cinnamon raisin loaf', available:'Sold out', price:'$9', note:'Sample item'}
+];
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const counts = new Map();
+
+function csv(text) {
+  const rows = [[]]; let cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c !== '"') cell += c; else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
+    else if (c === '"') quoted = true;
+    else if (c === ',') { rows.at(-1).push(cell); cell = ''; }
+    else if (c === '\n') { rows.at(-1).push(cell); cell = ''; rows.push([]); }
+    else if (c !== '\r') cell += c;
+  }
+  rows.at(-1).push(cell);
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  if (!head.includes('item') || !head.includes('available')) throw new Error('Unexpected sheet');
+  return rows.map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
+}
+
+function updateOrder() {
+  const picked = [...counts].filter(([, n]) => n);
+  const total = picked.reduce((sum, [, n]) => sum + n, 0);
+  const text = total
+    ? "Hi! I'd like to order:\n" + picked.map(([p, n]) => `- ${n} x ${p.item}${p.price ? ` (${p.price})` : ''}`).join('\n') + '\n\nWhen could I pick it up?'
+    : 'Hi! What bread and butter do you have this week?';
+  $('order').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+  $('order').textContent = total ? `Order ${total} on WhatsApp` : 'Ask on WhatsApp';
+}
+
+function show(rows) {
+  const state = p => (p.available || '').toLowerCase();
+  const items = rows.filter(p => p.item && ['yes', 'sold out'].includes(state(p)));
+  $('msg').hidden = items.length > 0;
+  if (!items.length) $('msg').textContent = 'Nothing is listed right now. Send a message on WhatsApp to ask about the next batch.';
+  $('list').replaceChildren(...items.map(p => {
+    const li = el('li'), info = el('div');
+    info.append(el('b', '', p.item));
+    if (p.note) info.append(el('span', '', p.note));
+    if (p.price) info.append(el('span', 'price', p.price));
+    li.append(info);
+    if (state(p) === 'sold out') { li.className = 'out'; li.append(el('span', 'sold', 'Sold out')); return li; }
+    const qty = el('div', 'qty'), less = el('button', '', '−'), n = el('output', '', '0'), more = el('button', 'add', '+');
+    less.ariaLabel = `Remove one ${p.item}`; more.ariaLabel = `Add one ${p.item}`; less.disabled = true;
+    const change = d => { const v = Math.max(0, (counts.get(p) || 0) + d); counts.set(p, v); n.textContent = v; less.disabled = !v; updateOrder(); };
+    less.onclick = () => change(-1); more.onclick = () => change(1);
+    qty.append(less, n, more); li.append(qty); return li;
+  }));
+}
+
+async function load() {
+  if (!SHEET) return show(SAMPLE);
+  try {
+    const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&t=${Date.now()}`, {signal: AbortSignal.timeout(12000)});
+    if (!r.ok) throw new Error(r.status);
+    show(csv(await r.text()));
+  } catch (e) {
+    console.error(e);
+    $('msg').textContent = "This week's list didn't load. Send a message on WhatsApp and ask what is available.";
+  }
+}
+
+$('name').textContent = document.title = NAME;
+const missing = [!SHEET && 'sample items', !PHONE && 'no WhatsApp number yet'].filter(Boolean);
+if (missing.length) { $('draft').textContent = 'Draft page: ' + missing.join(', '); $('draft').hidden = false; }
+updateOrder();
+load();
+}
+</script>
+</body>
+</html>
