@@ -91,6 +91,9 @@ button.first:hover{background:var(--a);color:var(--oa)}
 #how{padding-top:64px}#how dl{gap:24px}main{padding-top:64px}}
 #how{background:#d9e7f2;margin-top:-9px;padding:65px 24px 48px}
 @media(min-width:860px){#how{margin:0;padding:64px clamp(40px,5vw,80px) 60px}main{padding-top:88px;padding-bottom:104px}#about{padding-top:96px;padding-bottom:104px}}
+#how svg{width:46px;height:46px;margin:-3px -1px -3px -6px;fill:none;stroke:var(--c);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#how dl{gap:22px;margin-top:24px}#how dl>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
+@media(min-width:860px){#how dl{gap:24px}#how dl>div{display:block}#how svg{display:block}#how dl>div>div{margin-top:14px}}
 </style>
 </head>
 <body>
@@ -101,7 +104,7 @@ button.first:hover{background:var(--a);color:var(--oa)}
 <div class="hero"><h1>Sourdough breads and compound butters</h1><p>Homemade, for pickup in Rancho Viejo in the Rio Grande Valley, Texas. There is a new list each week, and you order on WhatsApp.</p><a href="#menu">See this week's list</a></div>
 </div>
 <div class="rest">
-<section id="how"><h2>How to order</h2><dl><div><dt>Choose</dt><dd>Add what you would like from the list below.</dd></div><div><dt>Send</dt><dd>WhatsApp opens with your order written out. Nothing is ordered until you send it.</dd></div><div><dt>Pick up</dt><dd>We reply to confirm, and agree on payment and a pickup time in Rancho Viejo.</dd></div></dl></section>
+<section id="how"><h2>How to order</h2><dl><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 19c-3-1-4-3-4-5.500C5 9.500 10.500 7 20 7s15 2.500 15 6.500c0 2.500-1 4.500-4 5.500v12a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z"/></svg><div><dt>Choose</dt><dd>Add what you would like from the list below.</dd></div></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6a14 14 0 1 1-6.600 26.300L6 34l1.800-7.200A14 14 0 0 1 20 6z"/><path d="M14.500 17.500h11M14.500 23h7"/></svg><div><dt>Send</dt><dd>WhatsApp opens with your order written out. Nothing is ordered until you send it.</dd></div></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h24l1.500 18a2 2 0 0 1-2 2h-23a2 2 0 0 1-2-2z"/><path d="M14 19v-6a6 6 0 0 1 12 0v6"/></svg><div><dt>Pick up</dt><dd>We reply to confirm, and agree on payment and a pickup time in Rancho Viejo.</dd></div></div></dl></section>
 <main id="menu"><h2>This week's bread and butter</h2><p id="msg" role="status">Loading this week's list…</p><div id="list"></div><div id="bar"><a id="order" target="_blank" rel="noopener">Ask a question on WhatsApp</a></div></main>
 <article id="about"><h2>Meet Sofia and Cleo</h2><p>Sofia Mera learned to make bread by baking it for her family of six.</p><p>Cleopatra, Cleo for short, is her sourdough starter. Together they make the bread at BreadCo.</p><p>Sofia is always coming up with fun new inventions, so there is often something new to try.</p></article>
 </div></div>
