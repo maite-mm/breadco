@@ -65,7 +65,7 @@ footer p{margin:0 0 8px;max-width:60ch}
 // ---------- Settings: the only part to change ----------
 const NAME  = 'Bread and butter'; // business name
 const PHONE = '';                 // WhatsApp number with country code, digits only
-const SHEET = '';                 // the long id in the Google Sheet's link
+const SHEET = '1Zldct1qh3bLlX8tSACFCzRPFLp1UEqFDNrugyDjb0FI'; // the long id in the Google Sheet's link
 // -------------------------------------------------------
 const SAMPLE = [
   {item:'Sourdough loaf', available:'Yes', price:'$8', note:'Sample item'},
@@ -136,8 +136,7 @@ async function load() {
 }
 
 $('name').textContent = document.title = NAME;
-const missing = [!SHEET && 'sample items', !PHONE && 'no WhatsApp number yet'].filter(Boolean);
-if (missing.length) { $('draft').textContent = 'Draft page: ' + missing.join(', '); $('draft').hidden = false; }
+if (!PHONE || !SHEET) { $('draft').textContent = 'Draft page: sample items, not taking orders yet'; $('draft').hidden = false; }
 updateOrder();
 load();
 }
