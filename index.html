@@ -76,7 +76,7 @@ footer dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
 </style>
 </head>
 <body>
-<div id="draft" hidden></div>
+<div id="draft" hidden>Draft page: sample items, not taking orders yet</div>
 <nav><div><a href="#menu">This week</a><a href="#about">About</a><a href="#how">How to order</a></div><p id="name"></p><a class="btn" href="#menu">Order</a></nav>
 <header><div><h1>Sourdough breads and compound butters</h1>
 <p>Homemade, with a new list each week. Order on WhatsApp and arrange your pickup there.</p>
@@ -103,7 +103,7 @@ footer dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}
 {
 // ---------- Settings: the only part to change ----------
 const NAME  = 'BreadCo'; // business name
-const PHONE = '';                 // WhatsApp number with country code, digits only
+const PHONE = '13204445504';                 // WhatsApp number with country code, digits only
 const SHEET = '1Zldct1qh3bLlX8tSACFCzRPFLp1UEqFDNrugyDjb0FI'; // the long id in the Google Sheet's link
 // -------------------------------------------------------
 const SAMPLE = [
@@ -146,6 +146,8 @@ function updateOrder() {
 function show(rows) {
   const state = p => (p.available || '').toLowerCase();
   const items = rows.filter(p => p.item && ['yes', 'sold out'].includes(state(p)));
+  // The draft banner goes away once no listed item has the note "Sample item".
+  $('draft').hidden = !items.some(p => /^sample item$/i.test(p.note || ''));
   $('msg').hidden = items.length > 0;
   if (!items.length) $('msg').textContent = 'Nothing is listed right now. Send a message on WhatsApp to ask about the next batch.';
   const groups = [['Sourdough breads', items.filter(p => !isButter(p)), 'art-breads'], ['Compound butters', items.filter(isButter), 'art-butters']].filter(g => g[1].length);
@@ -188,7 +190,6 @@ async function load() {
 }
 
 $('name').textContent = document.title = NAME;
-if (!PHONE || !SHEET) { $('draft').textContent = 'Draft page: sample items, not taking orders yet'; $('draft').hidden = false; }
 updateOrder();
 load();
 }
