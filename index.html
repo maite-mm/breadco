@@ -103,9 +103,9 @@ button.first:hover{background:var(--a);color:var(--oa)}
 const NAME  = 'BreadCo'; // business name
 const PHONE = '13204445504';                 // WhatsApp number with country code, digits only
 const SHEET = '1Zldct1qh3bLlX8tSACFCzRPFLp1UEqFDNrugyDjb0FI'; // the long id in the Google Sheet's link
+const BREADS  = '589892814'; // the number after gid= in the link when the Breads tab is open
+const BUTTERS = '184787810'; // the same for the Butters tab
 // -------------------------------------------------------
-// An item is listed as a butter when its name says butter, unless it is a bread made with butter.
-const isButter = p => /butter/i.test(p.item) && !/bread|loaf|sourdough/i.test(p.item);
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const counts = new Map();
@@ -137,14 +137,14 @@ function updateOrder() {
   $('bar').className = total ? 'on' : '';
 }
 
-function show(rows) {
-  const state = p => (p.available || '').toLowerCase();
-  const items = rows.filter(p => p.item && ['yes', 'sold out'].includes(state(p)));
+function show(breads, butters) {
+  const listed = rows => rows.filter(p => p.item && ['yes', 'sold out'].includes(p.available.toLowerCase()));
+  const groups = [['Sourdough breads', listed(breads)], ['Compound butters', listed(butters)]].filter(g => g[1].length);
+  const items = groups.flatMap(g => g[1]);
   // The draft banner goes away once no listed item has the note "Sample item".
   $('draft').hidden = !items.some(p => /^sample item$/i.test(p.note || ''));
   $('msg').hidden = items.length > 0;
   if (!items.length) $('msg').textContent = 'Nothing is listed right now. Send a message on WhatsApp to ask about the next batch.';
-  const groups = [['Sourdough breads', items.filter(p => !isButter(p))], ['Compound butters', items.filter(isButter)]].filter(g => g[1].length);
   $('list').className = groups.length > 1 ? 'two' : '';
   $('list').replaceChildren(...groups.map(([title, products]) => {
     const section = el('section'), ul = el('ul');
@@ -170,11 +170,15 @@ function row(p) {
   qty.append(less, n, more); li.append(qty); return li;
 }
 
+async function tab(gid) {
+  const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&gid=${gid}&t=${Date.now()}`, {signal: AbortSignal.timeout(12000)});
+  if (!r.ok) throw new Error(r.status);
+  return csv(await r.text());
+}
+
 async function load() {
   try {
-    const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&t=${Date.now()}`, {signal: AbortSignal.timeout(12000)});
-    if (!r.ok) throw new Error(r.status);
-    show(csv(await r.text()));
+    show(...await Promise.all([tab(BREADS), tab(BUTTERS)]));
   } catch (e) {
     console.error(e);
     $('msg').textContent = "This week's list didn't load. Send a message on WhatsApp and ask what is available.";
