@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BreadCo</title>
-<meta name="description" content="BreadCo makes homemade sourdough breads and compound butters for pickup in Rancho Viejo in the Rio Grande Valley, Texas. See what is available this week and order on WhatsApp.">
+<meta name="description" content="BreadCo makes homemade sourdough breads and compound butters for pickup in Rancho Viejo in the Rio Grande Valley, Texas. Order on WhatsApp by Friday for pickup on Monday.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>:root{--c:#5a1220;--p:#fbf4e6;--on:#b5d0e6;--a:#fbf4e6;--oa:#5a1220;--ink:#3f0d18;--soft:#5f2c39;--h:#5a1220;--line:#93b5d0;--tint:#b5d0e6;--m:#b5d0e6}
 *{box-sizing:border-box;min-width:0}
@@ -95,6 +95,8 @@ button.first:hover{background:var(--a);color:var(--oa)}
 #how dl{gap:22px;margin-top:24px}#how dl>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
 @media(min-width:860px) and (max-width:1239px){#how dl{grid-template-columns:none;gap:22px}}
 @media(min-width:1240px){#how dl{gap:24px}#how dl>div{display:block}#how svg{display:block}#how dl>div>div{margin-top:14px}}
+.when{font-weight:600}.hero p.when{margin:-12px 0 26px}main .when{margin-top:14px}
+#how .note{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:16px;color:var(--soft)}#how .note b{font-weight:600;color:var(--c)}
 </style>
 </head>
 <body>
@@ -102,11 +104,11 @@ button.first:hover{background:var(--a);color:var(--oa)}
 <div class="page">
 <div class="intro">
 <p class="mark" id="mark">BreadCo</p><header class="top"><nav><a href="#how">How to order</a><a href="#menu">This week</a><a href="#about">About</a></nav></header>
-<div class="hero"><h1>Sourdough breads and compound butters</h1><p>Homemade, for pickup in Rancho Viejo in the Rio Grande Valley, Texas. There is a new list each week, and you order on WhatsApp.</p><a href="#menu">See this week's list</a></div>
+<div class="hero"><h1>Sourdough breads and compound butters</h1><p>Homemade each week, for pickup in Rancho Viejo in the Rio Grande Valley, Texas.</p><p class="when">Order by Friday for pickup on Monday.</p><a href="#menu">See this week's list</a></div>
 </div>
 <div class="rest">
-<section id="how"><h2>How to order</h2><dl><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 19c-3-1-4-3-4-5.500C5 9.500 10.500 7 20 7s15 2.500 15 6.500c0 2.500-1 4.500-4 5.500v12a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z"/></svg><div><dt>Pick your favorites</dt><dd>Choose your breads and butters from this week's list.</dd></div></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6a14 14 0 1 1-6.600 26.300L6 34l1.800-7.200A14 14 0 0 1 20 6z"/><path d="M14.500 17.500h11M14.500 23h7"/></svg><div><dt>Send your order</dt><dd>Tap the button and WhatsApp opens with your order already written. Just press send.</dd></div></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h24l1.500 18a2 2 0 0 1-2 2h-23a2 2 0 0 1-2-2z"/><path d="M14 19v-6a6 6 0 0 1 12 0v6"/></svg><div><dt>Pick it up fresh</dt><dd>We'll reply to confirm your order, payment and a pickup time in Rancho Viejo.</dd></div></div></dl></section>
-<main id="menu"><h2>This week's bread and butter</h2><p id="msg" role="status">Loading this week's list…</p><div id="list"></div><div id="bar"><a id="order" target="_blank" rel="noopener">Ask a question on WhatsApp</a></div></main>
+<section id="how"><h2>How to order</h2><dl><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 19c-3-1-4-3-4-5.500C5 9.500 10.500 7 20 7s15 2.500 15 6.500c0 2.500-1 4.500-4 5.500v12a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z"/></svg><div><dt>Pick your favorites</dt><dd>Choose your breads and butters from this week's list.</dd></div></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6a14 14 0 1 1-6.600 26.300L6 34l1.800-7.200A14 14 0 0 1 20 6z"/><path d="M14.500 17.500h11M14.500 23h7"/></svg><div><dt>Order by Friday</dt><dd>Tap the button and WhatsApp opens with your order already written. Just press send.</dd></div></div><div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h24l1.500 18a2 2 0 0 1-2 2h-23a2 2 0 0 1-2-2z"/><path d="M14 19v-6a6 6 0 0 1 12 0v6"/></svg><div><dt>Pick up on Monday</dt><dd>We'll reply to confirm your order, payment and a pickup time in Rancho Viejo.</dd></div></div></dl><p class="note"><b>Prefer delivery?</b> You can arrange and pay for your own. We only offer pickup.</p></section>
+<main id="menu"><h2>This week's bread and butter</h2><p class="when">Order by Friday for pickup on Monday.</p><p id="msg" role="status">Loading this week's list…</p><div id="list"></div><div id="bar"><a id="order" target="_blank" rel="noopener">Ask a question on WhatsApp</a></div></main>
 <article id="about"><h2>Meet Sofia and Cleo</h2><p>Sofia Mera learned to make bread by baking it for her family of six.</p><p>Cleopatra, Cleo for short, is her sourdough starter. Together they make the bread at BreadCo.</p><p>Sofia is always coming up with fun new inventions, so there is often something new to try.</p></article>
 </div></div>
 <script>
@@ -142,7 +144,7 @@ function updateOrder() {
   const picked = [...counts].filter(([, n]) => n);
   const total = picked.reduce((sum, [, n]) => sum + n, 0);
   const text = total
-    ? "Hi! I'd like to order:\n" + picked.map(([p, n]) => `- ${n} x ${p.item}${p.price ? ` (${p.price})` : ''}`).join('\n') + '\n\nWhen could I pick it up?'
+    ? "Hi! I'd like to order:\n" + picked.map(([p, n]) => `- ${n} x ${p.item}${p.price ? ` (${p.price})` : ''}`).join('\n') + '\n\nWhat time could I pick it up on Monday?'
     : 'Hi! I have a question about the bread and butter.';
   $('order').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
   $('order').textContent = total ? `Order ${total} ${total === 1 ? 'item' : 'items'} on WhatsApp` : 'Ask a question on WhatsApp';
