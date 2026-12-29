@@ -150,9 +150,14 @@ function updateOrder() {
 }
 
 function show(breads, butters) {
-  const listed = rows => rows.filter(p => p.item && ['yes', 'sold out'].includes(p.available.toLowerCase()));
+  const listed = rows => rows.filter(p => p.item && ['yes', 'sold out'].includes(p.available.toLowerCase()))
+    .map(p => ({...p, price: /^\d+([.,]\d+)?$/.test(p.price) ? '$' + p.price : p.price})); // a plain 10 shows as $10
   const groups = [['Sourdough breads', listed(breads)], ['Compound butters', listed(butters)]].filter(g => g[1].length);
   const items = groups.flatMap(g => g[1]);
+  // Keep what the visitor already picked when the list is redrawn.
+  const before = new Map([...counts].map(([p, n]) => [p.item, n]));
+  counts.clear();
+  for (const p of items) counts.set(p, p.available.toLowerCase() === 'yes' ? before.get(p.item) || 0 : 0);
   // The draft banner goes away once no listed item has the note "Sample item".
   $('draft').hidden = !items.some(p => /^sample item$/i.test(p.note || ''));
   $('msg').hidden = items.length > 0;
@@ -162,6 +167,7 @@ function show(breads, butters) {
     const section = el('section'), ul = el('ul');
     ul.append(...products.map(row)); section.append(el('h3', '', title), ul); return section;
   }));
+  updateOrder();
 }
 
 function row(p) {
@@ -183,16 +189,19 @@ function row(p) {
 }
 
 async function tab(gid) {
-  const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&gid=${gid}&t=${Date.now()}`, {signal: AbortSignal.timeout(12000)});
+  const r = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&gid=${gid}&t=${Date.now()}`, {cache: 'no-store', signal: AbortSignal.timeout(12000)});
   if (!r.ok) throw new Error(r.status);
   return csv(await r.text());
 }
 
+let last = '';
 async function load() {
   try {
-    show(...await Promise.all([tab(BREADS), tab(BUTTERS)]));
+    const lists = await Promise.all([tab(BREADS), tab(BUTTERS)]), now = JSON.stringify(lists);
+    if (now !== last) { show(...lists); last = now; }
   } catch (e) {
     console.error(e);
+    if (last) return; // keep showing the list that already loaded
     $('msg').textContent = "This week's list didn't load. Send a message on WhatsApp and ask what is available.";
   }
 }
@@ -200,6 +209,11 @@ async function load() {
 $('mark').textContent = document.title = NAME;
 updateOrder();
 load();
+// Pick up changes to the sheet while the page is open, and when someone comes back to it.
+const refresh = () => { if (!document.hidden) load(); };
+setInterval(refresh, 60000);
+document.addEventListener('visibilitychange', refresh);
+addEventListener('pageshow', e => { if (e.persisted) refresh(); });
 }
 </script>
 </body>
