@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BreadCo</title>
-<meta name="description" content="BreadCo makes homemade sourdough breads and compound butters. See what is available this week and order on WhatsApp.">
+<meta name="description" content="BreadCo makes homemade sourdough breads and compound butters for pickup in Rancho Viejo in the Rio Grande Valley, Texas. See what is available this week and order on WhatsApp.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>:root{--c:#5a1220;--p:#fbf4e6;--on:#b5d0e6;--a:#fbf4e6;--oa:#5a1220;--ink:#3f0d18;--soft:#5f2c39;--h:#5a1220;--line:#93b5d0;--tint:#b5d0e6;--m:#b5d0e6}
 *{box-sizing:border-box;min-width:0}
@@ -84,19 +84,24 @@ button.first:hover{background:var(--a);color:var(--oa)}
 .intro{z-index:2;margin-bottom:9px}.intro::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 12px);height:23px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2048%2023%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20transform%3D%27matrix%280%201%201%200%200%200%29%27%3E%3Cpath%20d%3D%27M1%200H12A36.50%2036.50%200%200%201%2012%2048H1Z%27%20fill%3D%27%235a1220%27/%3E%3Cpath%20d%3D%27M4%200A36.50%2036.50%200%200%201%204%2048%27%20fill%3D%27none%27%20stroke%3D%27%23fbf4e6%27%20stroke-width%3D%271.2%27/%3E%3C/g%3E%3C/svg%3E") 0 0/48px 23px round no-repeat}
 @media(min-width:860px){.intro{margin:0}.intro::after{left:calc(100% - 12px);right:auto;top:0;bottom:0;height:auto;width:27px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2027%2072%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M1%200H12A56.35%2056.35%200%200%201%2012%2072H1Z%27%20fill%3D%27%235a1220%27/%3E%3Cpath%20d%3D%27M4%200A56.35%2056.35%200%200%201%204%2072%27%20fill%3D%27none%27%20stroke%3D%27%23fbf4e6%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E") 0 0/27px 72px no-repeat round}}
 #bar{box-shadow:0 0 0 1px var(--on)}
+.mark{margin-top:36px}.top{padding-top:32px}.hero{padding-top:40px}
+#how{margin:0;padding-bottom:0}#how h2{font-size:26px;letter-spacing:-.03em}
+#how dl{gap:14px;margin-top:18px}#how dt{font-size:17px}#how dd{margin-top:2px;font-size:16px;line-height:1.45}
+@media(min-width:860px){.mark{order:0;margin:52px 0 0}.top{order:3;margin-top:auto;padding:24px 40px 40px}.hero{padding-top:56px}
+#how{padding-top:64px}#how dl{gap:24px}main{padding-top:64px}}
 </style>
 </head>
 <body>
 <div id="draft" hidden>Draft: sample items and prices</div>
 <div class="page">
 <div class="intro">
-<header class="top"><nav><a href="#menu">This week</a><a href="#about">About</a><a href="#how">How to order</a></nav></header><p class="mark" id="mark">BreadCo</p>
-<div class="hero"><h1>Sourdough breads and compound butters</h1><p>Homemade, with a new list each week. Order on WhatsApp and arrange your pickup there.</p><a href="#menu">See this week's list</a></div>
+<p class="mark" id="mark">BreadCo</p><header class="top"><nav><a href="#how">How to order</a><a href="#menu">This week</a><a href="#about">About</a></nav></header>
+<div class="hero"><h1>Sourdough breads and compound butters</h1><p>Homemade, for pickup in Rancho Viejo in the Rio Grande Valley, Texas. There is a new list each week, and you order on WhatsApp.</p><a href="#menu">See this week's list</a></div>
 </div>
 <div class="rest">
+<section id="how"><h2>How to order</h2><dl><div><dt>Choose</dt><dd>Add what you would like from the list below.</dd></div><div><dt>Send</dt><dd>WhatsApp opens with your order written out. Nothing is ordered until you send it.</dd></div><div><dt>Pick up</dt><dd>We reply to confirm, and agree on payment and a pickup time in Rancho Viejo.</dd></div></dl></section>
 <main id="menu"><h2>This week's bread and butter</h2><p id="msg" role="status">Loading this week's list…</p><div id="list"></div><div id="bar"><a id="order" target="_blank" rel="noopener">Ask a question on WhatsApp</a></div></main>
 <article id="about"><h2>Meet Sofia and Cleo</h2><p>Sofia Mera learned to make bread by baking it for her family of six.</p><p>Cleopatra, Cleo for short, is her sourdough starter. Together they make the bread at BreadCo.</p><p>Sofia is always coming up with fun new inventions, so there is often something new to try.</p></article>
-<footer id="how"><h2>How to order</h2><dl><div><dt>Choose</dt><dd>Add what you would like from this week's list.</dd></div><div><dt>Send</dt><dd>WhatsApp opens with your order written out. Nothing is ordered until you send it.</dd></div><div><dt>Pick up</dt><dd>We reply to confirm, and agree on payment and a pickup time.</dd></div></dl></footer>
 </div></div>
 <script>
 {
